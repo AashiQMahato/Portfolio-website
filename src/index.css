@@ -266,6 +266,10 @@
       align-items: center;
       min-height: 2.75rem;
     }
+    .tap-box {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
   }
 
   .text-balance {
@@ -451,6 +455,9 @@ html.light .statement-scope {
   border: inherit;
   border-width: 0 0 1px 1px;
   backdrop-filter: none;
+}
+.companion-tip[data-side="dock"] .companion-tip-tail {
+  display: none;
 }
 .companion-tip[data-side="right"] .companion-tip-tail {
   left: -5.5px;

@@ -47,6 +47,7 @@ const store = {
 const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
 const MAX_SPEED = 1.8; // px per ms
 const TIP_MS = 5500; // how long a section tip stays up
+const DOCK_SCALE = 0.7; // size while waiting in the corner (× BASE)
 const sectionOf = (el) => {
   const s = el.closest("[data-tip-section], section[id]");
   return s?.dataset.tipSection ?? s?.id ?? (el.closest("footer") ? "footer" : "page");
@@ -73,6 +74,7 @@ const Companion = () => {
   const bubbleRef = useRef(null);
   const tipRef = useRef(null);
   const posRef = useRef(null); // live avatar box, shared with the bubble placement
+  const ridingRef = useRef(false); // waiting in the corner, away from its spot
 
   const [spot, setSpot] = useState(null); // { el, section, mood, hover }
   const [motionMood, setMotionMood] = useState(null); // excited / curious / searching while travelling
@@ -136,14 +138,17 @@ const Companion = () => {
       root.style.pointerEvents = on ? "auto" : "none";
       gsap.to(body, { autoAlpha: on ? 1 : 0, scale: on ? 1 : 0.6, duration: reduced ? 0 : on ? 0.35 : 0.2, ease: on ? EASE.out : "power2.in", overwrite: "auto" });
     };
-    // Where the character wants to be: its spot, but kept on screen — when the
-    // spot scrolls away it rides the viewport edge until the next spot takes over.
+    // Where the character wants to be: its spot while that is on screen. When
+    // the spot scrolls away it waits, smaller, in the corner above the chat
+    // button — never parked over the content being read.
     const target = (a) => {
       const m = measure(a);
       const half = (BASE * m.s) / 2;
+      if (m.y < NAV + 8 || m.y > window.innerHeight - 8) {
+        return { x: window.innerWidth - 48, y: window.innerHeight - 96 - BASE * DOCK_SCALE * 0.5, s: DOCK_SCALE, riding: true };
+      }
       const x = clamp(m.x, half + 12, window.innerWidth - half - 12);
-      const y = clamp(m.y, NAV + half + 12, window.innerHeight - half - 96); // 96: clear of the chat button
-      return { x, y, s: m.s, riding: x !== m.x || y !== m.y };
+      return { x, y: m.y, s: m.s, riding: x !== m.x };
     };
     // Spring physics (per ms): a little momentum and overshoot, so moves read as a body travelling.
     const OMEGA = 0.009; // stiffness: ~0.7 s to settle a long move
@@ -192,6 +197,9 @@ const Companion = () => {
       const riding = t.riding;
       const moving = speed > 0.08 || Math.hypot(t.x - x, t.y - y) > 24;
       const next = reduced ? null : riding ? "searching" : moving ? (speed > 0.9 ? "excited" : "curious") : null;
+      if (riding && !st.riding) setTip((tp) => (tp?.kind === "tip" ? null : tp));
+      st.riding = riding;
+      ridingRef.current = riding;
       if (next !== st.motion) {
         // Celebrate only reaching a new section, not every pause in scrolling.
         if (!next && st.arrivedAt !== sectionOf(st.anchor)) {
@@ -361,7 +369,7 @@ const Companion = () => {
     let t = 0;
     const attempt = () => {
       if (quietRef.current || tour.active) return;
-      if (bubbleOpen.current) {
+      if (bubbleOpen.current || ridingRef.current) {
         t = window.setTimeout(attempt, 700);
         return;
       }
@@ -405,17 +413,19 @@ const Companion = () => {
       if (!p) return;
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const bw = el.offsetWidth;
-      const bh = el.offsetHeight;
       const r = p.size / 2;
       let side = p.x > vw * 0.55 ? "left" : "right";
+      const room = (side === "right" ? vw - p.x : p.x) - r - GAP - 8;
+      el.style.maxWidth = room >= 176 ? `${Math.floor(room)}px` : "";
+      const bw = el.offsetWidth;
+      const bh = el.offsetHeight;
       let left = side === "right" ? p.x + r + GAP : p.x - r - GAP - bw;
       let top = p.y - bh / 2;
       if (left < 8 || left + bw > vw - 8) {
-        // No room beside it (phones): above, or below when it hugs the header.
-        side = p.y - r - GAP - bh > NAV + 8 ? "top" : "bottom";
-        left = p.x - bw / 2;
-        top = side === "top" ? p.y - r - GAP - bh : p.y + r + GAP;
+        // No room beside it (small phones): a toast on the chat-button row.
+        side = "dock";
+        left = 8;
+        top = vh - bh - 20;
       }
       left = clamp(left, 8, vw - bw - 8);
       top = clamp(top, NAV + 8, vh - bh - 8);

@@ -120,7 +120,7 @@ const Nav = () => {
                     data-nav={id}
                     onClick={(e) => go(e, id)}
                     aria-current={active === id ? (onHome ? "location" : "page") : undefined}
-                    className={`relative block rounded-full px-3.5 py-1.5 text-sm transition-colors duration-300 ${
+                    className={`tap relative block rounded-full px-3.5 py-1.5 text-sm transition-colors duration-300 ${
                       active === id ? "text-ink" : "text-ink-dim hover:text-ink"
                     }`}
                   >
@@ -135,7 +135,7 @@ const Nav = () => {
             <div className="flex items-center gap-1">
               <Link
                 to="/resume"
-                className="rounded-full px-3 py-1.5 text-sm text-ink-dim transition-colors hover:text-ink"
+                className="tap rounded-full px-3 py-1.5 text-sm text-ink-dim transition-colors hover:text-ink"
               >
                 Résumé
               </Link>
@@ -144,7 +144,7 @@ const Nav = () => {
                 onClick={openPalette}
                 aria-label="Open command palette ⌘K"
                 aria-keyshortcuts="Meta+K Control+K"
-                className="flex h-9 items-center gap-1.5 rounded-full px-3 text-ink-dim transition-colors hover:text-ink"
+                className="tap flex h-9 items-center gap-1.5 rounded-full px-3 text-ink-dim transition-colors hover:text-ink"
               >
                 <Search className="h-4 w-4" aria-hidden="true" />
                 <kbd className="font-mono text-[11px]">⌘K</kbd>
@@ -153,7 +153,7 @@ const Nav = () => {
                 type="button"
                 onClick={toggleTheme}
                 aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-                className="grid h-9 w-9 place-items-center rounded-full text-ink-dim transition-colors hover:text-ink"
+                className="tap-box grid h-9 w-9 place-items-center rounded-full text-ink-dim transition-colors hover:text-ink"
               >
                 {theme === "dark" ? (
                   <Sun className="h-4 w-4" aria-hidden="true" />

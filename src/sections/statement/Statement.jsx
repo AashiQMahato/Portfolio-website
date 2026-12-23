@@ -173,10 +173,10 @@ const Statement = () => {
           {/* Left — index row and the statement */}
           <div data-drift="type" className="relative">
             <div className="mb-[clamp(2rem,5.5vh,3.75rem)] flex items-center gap-4">
-              <span data-intro-meta className="text-[1rem] tabular-nums text-[rgb(var(--c-connect))]">
+              <span data-intro-meta className="hud tabular-nums text-ink">
                 (01)
               </span>
-              <h2 id="statement-title" data-intro-meta className="text-[1.0625rem] font-medium tracking-[-0.01em] text-ink">
+              <h2 id="statement-title" data-intro-meta className="hud font-normal">
                 Statement
               </h2>
               <span aria-hidden="true" className="relative ml-3 h-px w-[clamp(6rem,15vw,13.5rem)]">

@@ -36,6 +36,10 @@ export default [
     },
   },
   {
+    files: ['vite.config.js', 'api/**/*.js', 'scripts/**/*.{js,mjs}'],
+    languageOptions: { globals: globals.node },
+  },
+  {
     // react-three-fiber JSX (position, args, intensity, …) is not DOM JSX
     files: ['src/scene/**/*.{js,jsx}'],
     rules: {
