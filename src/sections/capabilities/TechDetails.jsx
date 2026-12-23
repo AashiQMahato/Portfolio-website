@@ -58,7 +58,7 @@ const TechDetails = ({ capability, tech }) => {
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
               {capability.projects.map((p) => (
                 <li key={p.href}>
-                  <Link to={p.href} className="group inline-flex items-center gap-1.5 text-sm text-ink hover:text-signal">
+                  <Link to={p.href} className="tap group inline-flex items-center gap-1.5 text-sm text-ink hover:text-signal">
                     <span className="link-line">{p.title}</span>
                     <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </Link>

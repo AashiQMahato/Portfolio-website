@@ -59,7 +59,7 @@ const Footer = () => {
             <ul className="space-y-1">
               {PAGES.map((p) => (
                 <li key={p.to}>
-                  <Link to={p.to} className="link-line inline-block py-1.5 text-ink-dim hover:text-ink">
+                  <Link to={p.to} className="tap link-line inline-block py-1.5 text-ink-dim hover:text-ink">
                     {p.label}
                   </Link>
                 </li>
@@ -75,7 +75,7 @@ const Footer = () => {
                   <a
                     href={s.href}
                     {...(s.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="link-line inline-block py-1.5 text-ink-dim hover:text-ink"
+                    className="tap link-line inline-block py-1.5 text-ink-dim hover:text-ink"
                   >
                     {s.label}
                   </a>
@@ -96,7 +96,7 @@ const Footer = () => {
                   <ArrowUp className="absolute inset-0 h-4 w-4 transition-transform duration-500 ease-out group-hover:-translate-y-[140%]" />
                   <ArrowUp className="absolute inset-0 h-4 w-4 translate-y-[140%] transition-transform duration-500 ease-out group-hover:translate-y-0" />
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.14em]">Top</span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em]">Top</span>
               </button>
             </Magnetic>
           </div>

@@ -73,14 +73,14 @@ const ResumePage = () => {
                 href={CV.contact.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 hover:text-[#A6360A]">
+                className="tap flex items-center gap-1.5 hover:text-[#A6360A]">
                 <Github className="w-4 h-4" aria-hidden="true" /> github.com/AashiQMahato
               </a>
               <a
                 href={CV.contact.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 hover:text-[#A6360A]">
+                className="tap flex items-center gap-1.5 hover:text-[#A6360A]">
                 <Linkedin className="w-4 h-4" aria-hidden="true" /> LinkedIn
               </a>
             </div>
@@ -88,7 +88,7 @@ const ResumePage = () => {
 
           {/* Summary */}
           <section className="mb-8">
-            <p className="text-gray-700 leading-relaxed text-justify">
+            <p className="text-gray-700 leading-relaxed sm:text-justify">
               {CV.summary}
             </p>
           </section>
@@ -104,7 +104,7 @@ const ResumePage = () => {
                 <div className="space-y-6">
                   {CV.experience.map((exp, i) => (
                     <div key={i}>
-                      <div className="flex justify-between items-baseline mb-1">
+                      <div className="flex justify-between items-baseline gap-3 mb-1">
                         <h3 className="text-lg font-bold text-gray-900">
                           {exp.role}
                         </h3>
@@ -133,7 +133,7 @@ const ResumePage = () => {
                 <div className="space-y-6">
                   {CV.projects.map((proj, i) => (
                     <div key={i}>
-                      <div className="flex justify-between items-baseline mb-1">
+                      <div className="flex justify-between items-baseline gap-3 mb-1">
                         <h3 className="text-lg font-bold text-gray-900">
                           {proj.name}
                         </h3>
@@ -141,7 +141,7 @@ const ResumePage = () => {
                           href={proj.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-xs text-[#A6360A] font-mono truncate max-w-[200px] hover:underline">
+                          className="tap shrink-0 text-xs text-[#A6360A] font-mono hover:underline">
                           Source<span className="sr-only"> code for {proj.name}</span>
                         </a>
                       </div>

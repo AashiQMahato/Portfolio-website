@@ -143,8 +143,8 @@ const Hero = () => {
 
       <div className="shell relative flex flex-1 flex-col justify-between pb-8 pt-6 lg:pb-10">
         {/* Eyebrow */}
-        <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-2">
-          <p data-hero-eyebrow data-hero-fade className="hud flex items-center gap-3">
+        <div className="flex items-start justify-between gap-x-3 gap-y-2 whitespace-nowrap sm:flex-wrap sm:gap-x-8">
+          <p data-hero-eyebrow data-hero-fade className="hud flex items-center gap-2 sm:gap-3">
             <SectionAvatar mood="idle" hover="excited" className="-my-4 h-14 w-14 md:h-16 md:w-16" />
             <span>
               Portfolio <span aria-hidden="true">/</span> 2026
@@ -199,7 +199,7 @@ const Hero = () => {
             </p>
           </div>
 
-          <div data-hero-rise className="lg:col-span-4">
+          <div data-hero-rise className="order-last lg:order-none lg:col-span-4">
             <p className="hud mb-3">Builds</p>
             <ul className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-[0.95rem] text-ink-dim">
               {BUILDS.map((b, i) => (

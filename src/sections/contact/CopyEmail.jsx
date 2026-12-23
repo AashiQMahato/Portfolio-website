@@ -54,7 +54,7 @@ const CopyEmail = ({ email }) => {
         type="button"
         onClick={copy}
         data-cursor="copy"
-        className="group relative block max-w-full text-left"
+        className="group relative block min-h-11 max-w-full text-left"
       >
         <span className="relative block overflow-clip pb-[0.1em]">
           <span
@@ -85,7 +85,7 @@ const CopyEmail = ({ email }) => {
       </button>
       <p className="hud mt-4 flex flex-wrap gap-x-4 gap-y-1">
         <span>Click to copy</span>
-        <a href={`mailto:${email}`} className="link-line text-ink">
+        <a href={`mailto:${email}`} className="tap link-line text-ink">
           or open in your mail app
         </a>
       </p>

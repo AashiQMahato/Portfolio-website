@@ -169,7 +169,7 @@ const Statement = () => {
       </div>
 
       <div className="shell">
-        <div className="grid gap-x-[clamp(1.5rem,2.6vw,3rem)] gap-y-16 xl:grid-cols-[minmax(0,0.62fr)_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 gap-x-[clamp(1.5rem,2.6vw,3rem)] gap-y-16 xl:grid-cols-[minmax(0,0.62fr)_minmax(0,1fr)]">
           {/* Left — index row and the statement */}
           <div data-drift="type" className="relative">
             <div className="mb-[clamp(2rem,5.5vh,3.75rem)] flex items-center gap-4">

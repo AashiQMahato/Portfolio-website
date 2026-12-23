@@ -96,7 +96,7 @@ const Experience = () => {
           id="experience-title"
           title={["Where I've built,", "learned and shipped."]}
           aside={
-            <Link to="/timeline" className="link-line text-sm text-ink-dim hover:text-ink">
+            <Link to="/timeline" className="tap link-line text-sm text-ink-dim hover:text-ink">
               Full timeline →
             </Link>
           }
@@ -142,7 +142,7 @@ const Experience = () => {
                       aria-expanded={open === m.title}
                       aria-controls={`exp-${i}`}
                       onClick={() => toggle(m.title)}
-                      className="hud mt-4 inline-flex items-center gap-2 rounded-sm text-ink hover:text-signal focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
+                      className="tap hud mt-4 inline-flex items-center gap-2 rounded-sm text-ink hover:text-signal focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal"
                     >
                       <span aria-hidden="true" className={`inline-block transition-transform duration-300 ${open === m.title ? "rotate-45" : ""}`}>
                         +

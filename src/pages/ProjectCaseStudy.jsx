@@ -386,7 +386,7 @@ const ProjectCaseStudy = () => {
       <nav aria-label="More projects" className="shell mt-[clamp(3rem,8vh,6rem)] border-t border-line pt-10">
         <div className="mb-8 flex items-center justify-between">
           <p className="hud">Keep exploring</p>
-          <Link to="/projects" className="hud link-line text-ink">
+          <Link to="/projects" className="tap hud link-line text-ink">
             All {total} projects
           </Link>
         </div>

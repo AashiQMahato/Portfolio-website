@@ -107,7 +107,7 @@ const WorkSlide = ({ project, index, total, pinned, onFocus, media }) => {
             <Link
               to={caseStudy}
               data-transition="project"
-              className="group/cta inline-flex items-center gap-3 text-[0.95rem] font-medium text-ink"
+              className="tap group/cta inline-flex items-center gap-3 text-[0.95rem] font-medium text-ink"
             >
               <span className="link-line">Read the case study</span>
               <span className="sr-only">: {project.title}</span>
@@ -120,7 +120,7 @@ const WorkSlide = ({ project, index, total, pinned, onFocus, media }) => {
                 href={project.live}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link-line inline-flex items-center gap-1 text-sm text-ink-dim hover:text-ink"
+                className="tap link-line inline-flex items-center gap-1 text-sm text-ink-dim hover:text-ink"
               >
                 Live site <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="sr-only">for {project.title} (opens in a new tab)</span>

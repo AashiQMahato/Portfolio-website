@@ -308,7 +308,7 @@ const GitHubDashboard = () => {
         <>
           <Reveal
             variant="rise"
-            className="mt-[clamp(4rem,10vh,7rem)] grid items-center gap-8 border-y border-line py-8 md:grid-cols-12">
+            className="mt-[clamp(4rem,10vh,7rem)] grid grid-cols-1 items-center gap-8 border-y border-line py-8 md:grid-cols-12">
             <div className="flex items-center gap-5 md:col-span-5">
               <img
                 src={profile?.avatarUrl || `https://github.com/identicons/${GITHUB_USERNAME}.png`}
@@ -353,7 +353,7 @@ const GitHubDashboard = () => {
             </p>
           )}
 
-          <div className="mt-[clamp(3rem,8vh,5rem)] grid gap-14 lg:grid-cols-12 lg:gap-8">
+          <div className="mt-[clamp(3rem,8vh,5rem)] grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-8">
             <div className="space-y-14 lg:col-span-8">
               <Reveal as="section" variant="rise">
                 <SectionHead title="Contribution activity" meta="Last year" />
@@ -433,9 +433,9 @@ const GitHubDashboard = () => {
                         href={repo.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group grid gap-2 py-5 sm:grid-cols-12 sm:gap-6">
+                        className="group grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-6">
                         <div className="min-w-0 sm:col-span-8">
-                          <h3 className="flex items-center gap-2 text-lg font-semibold tracking-tight text-ink transition-colors group-hover:text-accent-ink">
+                          <h3 className="flex items-center gap-2 [overflow-wrap:anywhere] text-lg font-semibold tracking-tight text-ink transition-colors group-hover:text-accent-ink">
                             {repo.name}
                             <ArrowUpRight
                               className="h-4 w-4 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"

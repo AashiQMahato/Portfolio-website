@@ -149,7 +149,7 @@ const FooterWordmark = () => {
   );
 
   return (
-    <div ref={ref} aria-hidden="true" className="relative mt-20 select-none px-[var(--gutter)]">
+    <div ref={ref} aria-hidden="true" className="shell relative mt-20 select-none">
       {/* soft light that pools under the name */}
       <div className="pointer-events-none absolute inset-x-[10%] bottom-0 h-1/2 bg-[radial-gradient(closest-side,rgb(var(--signal)/0.08),transparent)]" />
       <p

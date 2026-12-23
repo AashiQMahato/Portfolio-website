@@ -94,7 +94,7 @@ const Nav = () => {
         >
           <Link
             to="/"
-            className="group flex items-center gap-3 text-[1.05rem] font-semibold tracking-[-0.03em] text-ink"
+            className="group flex min-h-11 items-center gap-3 text-[1.05rem] font-semibold tracking-[-0.03em] text-ink"
           >
             <img
               src="/logo.svg"

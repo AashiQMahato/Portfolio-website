@@ -175,7 +175,7 @@ const About = () => (
                 <Link
                   to={seen.href}
                   aria-label={`${name}, seen in ${seen.title}`}
-                  className="col-start-2 mt-2 inline-flex items-center gap-1 justify-self-start text-sm text-ink-dim transition-[opacity,color] duration-300 hover:text-ink focus-visible:opacity-100 sm:col-start-3 xl:col-start-4 xl:mt-0 xl:justify-self-end xl:opacity-0 xl:group-hover:opacity-100 xl:group-focus-within:opacity-100"
+                  className="tap col-start-2 mt-2 inline-flex items-center gap-1 justify-self-start text-sm text-ink-dim transition-[opacity,color] duration-300 hover:text-ink focus-visible:opacity-100 sm:col-start-3 xl:col-start-4 xl:mt-0 xl:justify-self-end xl:opacity-0 xl:group-hover:opacity-100 xl:group-focus-within:opacity-100"
                 >
                   <span className="hud">Seen in</span>
                   <span className="link-line">{seen.title}</span>

@@ -259,6 +259,15 @@
 }
 
 @layer utilities {
+  /* 44px touch target on coarse pointers only — pointer layouts are untouched */
+  @media (pointer: coarse) {
+    .tap {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+    }
+  }
+
   .text-balance {
     text-wrap: balance;
   }

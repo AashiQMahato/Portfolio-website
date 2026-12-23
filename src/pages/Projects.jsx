@@ -90,7 +90,7 @@ const Projects = () => {
             type="button"
             aria-pressed={filter === f}
             onClick={() => pick(f)}
-            className={`min-h-11 rounded-full border px-4 py-1.5 text-sm transition-colors duration-300 md:min-h-0 ${
+            className={`tap rounded-full border px-4 py-1.5 text-sm transition-colors duration-300 ${
               filter === f ? "border-ink bg-ink text-background" : "border-line text-ink-dim hover:border-ink-dim hover:text-ink"
             }`}
           >
@@ -106,7 +106,7 @@ const Projects = () => {
                 type="button"
                 aria-pressed={sort === k}
                 onClick={() => order(k)}
-                className={`hud min-h-11 rounded-sm transition-colors md:min-h-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal ${
+                className={`tap hud rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-signal ${
                   sort === k ? "text-ink underline decoration-signal underline-offset-4" : "hover:text-ink"
                 }`}
               >
